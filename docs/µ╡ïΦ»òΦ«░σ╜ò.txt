@@ -1,0 +1,6 @@
+Local Subtitle Studio Mac 2.4.1
+后端与识别/翻译/实验逻辑保持 2.4.0。
+Python unittest discover: 144 tests, 143 passed, 1 skipped, 0 failures（界面重构后）。
+Node --check: passed.
+Chromium + mock API: 启动仅工作台、历史与实验按需加载、页面切换、F5/Esc、文件选择计数与清空、参数载入、实验历史、运行中当前任务与ETA、展开队列及日志、480px窄窗口；无 JavaScript 异常。
+Linux 容器测试，无真实 Apple Silicon GPU 或 macOS 原生 AppKit/WebKit 实机验证。

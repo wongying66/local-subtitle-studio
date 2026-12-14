@@ -1,0 +1,16 @@
+#!/bin/bash
+set -u
+RES="$(cd "$(dirname "$0")/../Resources" && pwd)"
+export PATH="$HOME/subtitle-env/bin:$HOME/.venvs/subtitle/bin:/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin:$PATH"
+# python.org installations may be visible only in an interactive shell.
+for D in /Library/Frameworks/Python.framework/Versions/*/bin; do
+  if [ -d "$D" ]; then export PATH="$D:$PATH"; fi
+done
+export PYTHONUTF8=1
+for P in "$HOME/subtitle-env/bin/python3" /opt/homebrew/bin/python3 /usr/local/bin/python3 "$(command -v python3 || true)"; do
+  if [ -x "$P" ] && "$P" -c 'import sys; assert sys.version_info >= (3,9)' >/dev/null 2>&1; then
+    exec "$P" "$RES/launcher.py"
+  fi
+done
+/usr/bin/osascript -e 'display alert "未找到 Python 3.9+" message "请先安装 Python 3（python.org 或 Homebrew），然后重新打开工作台。" as warning'
+exit 1
