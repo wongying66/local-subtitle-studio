@@ -1,6 +1,10 @@
 # Local Subtitle Studio
 
-A local-first batch subtitle workstation for Apple Silicon Macs. Generate subtitles with MLX Whisper, optionally translate Japanese SRT files to Chinese through a local Ollama instance, and resume long-running jobs without repeating completed work.
+I built Local Subtitle Studio because I wanted Chinese subtitles for a batch of Japanese videos. Importing each video, waiting for transcription, and then translating the subtitles took too much hands-on work. Now I can pick a whole folder and let my Mac work through the queue. The app generates Japanese `.srt` files first and can optionally translate them into Chinese using Ollama. For transcription only, it also supports Mandarin, Cantonese, and English.
+
+The two features I use most are **batch processing and task history**. I can drop in several videos and see roughly how long the queue will take. If I import the same file again, the app can reuse work it has already done. Transcription and translation run on the Mac, so there’s no need to upload your videos. You’ll need an internet connection for initial setup and model downloads.
+
+**Current status:** I’ve used v2.4.1 myself multiple times. This preview includes the source code, English and Chinese documentation, an interface screenshot, and tests. It’s built for Apple Silicon Macs. There’s no standalone installer yet; follow the setup instructions below.
 
 **Version 2.4.1 · Preview** | [中文说明](README.zh-CN.md)
 
